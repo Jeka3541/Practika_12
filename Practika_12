@@ -1,0 +1,152 @@
+namespace Practika_12
+{
+    public class Calculator
+    {
+        public static double Add(double a, double b)
+        {
+            return a + b;
+        }
+        public static double Subtract(double a, double b)
+        {
+            return a - b;
+        }
+        public static double Multiply(double a, double b)
+        {
+            return a * b;
+        }
+        public static double Divide(double a, double b)
+        {
+            if (b == 0)
+            {
+                Console.WriteLine("Ошибка: Деление на ноль невозможно!");
+                return 0;
+            }
+            return a / b;
+        }
+    }
+    public class Program
+    {
+        public static void Main()
+        {
+            Console.WriteLine("31 + 1 = " + Calculator.Add(31, 1));
+            Console.WriteLine("31 - 1 = " + Calculator.Subtract(31, 1));
+            Console.WriteLine("31 * 1 = " + Calculator.Multiply(31, 1));
+            Console.WriteLine("31 / 1 = " + Calculator.Divide(31, 1));
+            Console.WriteLine("31 / 0 = " + Calculator.Divide(31, 0));
+
+            Console.ReadLine();
+        }
+    }
+}
+
+    public class ProgramConfig
+    {
+        private const string version = "1.0";
+        private const string developer = "Vorobyov Evgeniy";
+        public static void Info()
+        {
+            Console.WriteLine($"Версия программы: {version}");
+            Console.WriteLine($"Разработчик: {developer}");
+        }
+    }
+    public class Program
+    {
+        public static void Main()
+        {
+            ProgramConfig.Info();
+            Console.ReadLine();
+        }
+    }
+}
+
+    public class ObjectCounter
+    {
+        private static int count = 0;
+        public ObjectCounter()
+        {
+            count++;
+        }
+        public static void DisplayCount()
+        {
+            Console.WriteLine($"Текущее количество объектов: {count}");
+        }
+    }
+    public class Program
+    {
+        public static void Main()
+        {
+            ObjectCounter a = new ObjectCounter();
+            ObjectCounter.DisplayCount();
+            ObjectCounter b = new ObjectCounter();
+            ObjectCounter.DisplayCount();
+            Console.ReadLine();
+        }
+    }
+}
+
+    public class Book
+    {
+        private readonly string isbn;
+        public string title;
+        public string author;
+
+        public Book(string isbn, string title, string author)
+        {
+            this.isbn = isbn;
+            this.title = title;
+            this.author = author;
+        }
+        public string Title
+        {
+            get {return title;}
+            set {title = value;}
+        }
+        public string Author
+        {
+            get {return author;}
+            set {author = value;}
+        }
+        public string ISBN
+        {
+            get {return isbn;}
+        }
+        public void Info()
+        {
+            Console.WriteLine($"ISBN: {isbn}");
+            Console.WriteLine($"Название: {title}");
+            Console.WriteLine($"Автор: {author}");
+            Console.WriteLine();
+        }
+    }
+    public class Program
+    {
+        public static void Main()
+        {
+            Book book = new Book("123-567-234-789", "Преступление и наказание", "Федор Достоевский");
+            book.Info();
+            Console.ReadLine();
+        }
+    }
+}
+
+    public class Settings
+    {
+        private static readonly string FilePath;
+        static Settings()
+        {
+            FilePath = Assembly.GetExecutingAssembly().Location;
+        }
+        public static void Info()
+        {
+            Console.WriteLine($"Путь к файлу : {FilePath}");
+        }
+    }
+    public class Program
+    {
+        public static void Main()
+        {
+            Settings.Info();
+            Console.ReadLine();
+        }
+    }
+}
